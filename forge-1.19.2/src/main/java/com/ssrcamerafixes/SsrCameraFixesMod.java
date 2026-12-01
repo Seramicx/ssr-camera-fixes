@@ -1,5 +1,7 @@
 package com.ssrcamerafixes;
 
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import com.mojang.logging.LogUtils;
 import com.ssrcamerafixes.compat.EpicFightHelper;
 import com.ssrcamerafixes.handler.AimingFaceCameraHandler;
@@ -38,23 +40,25 @@ public class SsrCameraFixesMod {
     public SsrCameraFixesMod() {
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, SsrCameraFixesConfig.CLIENT_CONFIG, "ssrcamerafixes-client.toml");
 
-        FMLJavaModLoadingContext.get().getModEventBus().addListener(this::onRegisterKeyMappings);
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            FMLJavaModLoadingContext.get().getModEventBus().addListener(this::onRegisterKeyMappings);
 
-        MinecraftForge.EVENT_BUS.register(this);
-        MinecraftForge.EVENT_BUS.register(ShoulderCycleHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(WallClimbBodyLockHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(SprintRotateHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(WalkStopFaceCameraHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(AimingFaceCameraHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(AttackFaceCameraHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(UniversalAimHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(RestoreShoulderSurfingHandler.INSTANCE);
-        if (TaczHelper.isLoaded()) TaczHelper.registerShootListener();
-        MinecraftForge.EVENT_BUS.register(ChargedCrossbowDecoupleHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(PhantomAscentFaceCameraHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(EpicFightHelper.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(this);
+            MinecraftForge.EVENT_BUS.register(ShoulderCycleHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(WallClimbBodyLockHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(SprintRotateHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(WalkStopFaceCameraHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(AimingFaceCameraHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(AttackFaceCameraHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(UniversalAimHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(RestoreShoulderSurfingHandler.INSTANCE);
+            if (TaczHelper.isLoaded()) TaczHelper.registerShootListener();
+            MinecraftForge.EVENT_BUS.register(ChargedCrossbowDecoupleHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(PhantomAscentFaceCameraHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(EpicFightHelper.INSTANCE);
 
-        com.ssrcamerafixes.compat.BetterMountSteeringHelper.registerCameraSource();
+            com.ssrcamerafixes.compat.BetterMountSteeringHelper.registerCameraSource();
+        }
 
         LOGGER.info("Shoulder Surfing Reloaded: Camera Fixes & Additions (1.19.2) loaded.");
     }

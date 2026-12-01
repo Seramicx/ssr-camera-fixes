@@ -1,5 +1,7 @@
 package com.ssrcamerafixes;
 
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLEnvironment;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.logging.LogUtils;
 import com.ssrcamerafixes.compat.EpicFightHelper;
@@ -44,32 +46,34 @@ public class SsrCameraFixesMod {
 
     public SsrCameraFixesMod(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.CLIENT, SsrCameraFixesConfig.CLIENT_CONFIG, "ssrcamerafixes-client.toml");
-        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-        NeoForge.EVENT_BUS.addListener((RegisterClientCommandsEvent e) -> e.getDispatcher().register(ConfigCommands.INSTANCE.build()));
-        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> ConfigCommands.INSTANCE.clientTick());
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+            NeoForge.EVENT_BUS.addListener((RegisterClientCommandsEvent e) -> e.getDispatcher().register(ConfigCommands.INSTANCE.build()));
+            NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> ConfigCommands.INSTANCE.clientTick());
 
-        modBus.addListener(this::onRegisterKeyMappings);
+            modBus.addListener(this::onRegisterKeyMappings);
 
-        NeoForge.EVENT_BUS.register(ShoulderCycleHandler.INSTANCE);
-        NeoForge.EVENT_BUS.register(LockOnCameraSyncHandler.INSTANCE);
-        NeoForge.EVENT_BUS.register(SprintRotateHandler.INSTANCE);
-        NeoForge.EVENT_BUS.register(WalkStopFaceCameraHandler.INSTANCE);
-        NeoForge.EVENT_BUS.register(FreeLookMovementHandler.INSTANCE);
-        NeoForge.EVENT_BUS.register(AimingFaceCameraHandler.INSTANCE);
-        NeoForge.EVENT_BUS.register(AttackFaceCameraHandler.INSTANCE);
-        NeoForge.EVENT_BUS.register(UniversalAimHandler.INSTANCE);
-        NeoForge.EVENT_BUS.register(ChargedCrossbowDecoupleHandler.INSTANCE);
-        NeoForge.EVENT_BUS.register(com.ssrcamerafixes.handler.FocusLockOnPerspectiveHandler.INSTANCE);
-        NeoForge.EVENT_BUS.register(PunchyCameraHandler.INSTANCE);
-        NeoForge.EVENT_BUS.register(CinematicCameraHandler.INSTANCE);
-        NeoForge.EVENT_BUS.register(SmallShipsBodyHandler.INSTANCE);
-        NeoForge.EVENT_BUS.register(SableRagdollCameraHandler.INSTANCE);
-        NeoForge.EVENT_BUS.register(SableCameraHandler.INSTANCE);
-        NeoForge.EVENT_BUS.register(EpicFightHelper.INSTANCE);
-        NeoForge.EVENT_BUS.register(RestoreShoulderSurfingHandler.INSTANCE);
-        if (TaczHelper.isLoaded()) TaczHelper.registerShootListener();
+            NeoForge.EVENT_BUS.register(ShoulderCycleHandler.INSTANCE);
+            NeoForge.EVENT_BUS.register(LockOnCameraSyncHandler.INSTANCE);
+            NeoForge.EVENT_BUS.register(SprintRotateHandler.INSTANCE);
+            NeoForge.EVENT_BUS.register(WalkStopFaceCameraHandler.INSTANCE);
+            NeoForge.EVENT_BUS.register(FreeLookMovementHandler.INSTANCE);
+            NeoForge.EVENT_BUS.register(AimingFaceCameraHandler.INSTANCE);
+            NeoForge.EVENT_BUS.register(AttackFaceCameraHandler.INSTANCE);
+            NeoForge.EVENT_BUS.register(UniversalAimHandler.INSTANCE);
+            NeoForge.EVENT_BUS.register(ChargedCrossbowDecoupleHandler.INSTANCE);
+            NeoForge.EVENT_BUS.register(com.ssrcamerafixes.handler.FocusLockOnPerspectiveHandler.INSTANCE);
+            NeoForge.EVENT_BUS.register(PunchyCameraHandler.INSTANCE);
+            NeoForge.EVENT_BUS.register(CinematicCameraHandler.INSTANCE);
+            NeoForge.EVENT_BUS.register(SmallShipsBodyHandler.INSTANCE);
+            NeoForge.EVENT_BUS.register(SableRagdollCameraHandler.INSTANCE);
+            NeoForge.EVENT_BUS.register(SableCameraHandler.INSTANCE);
+            NeoForge.EVENT_BUS.register(EpicFightHelper.INSTANCE);
+            NeoForge.EVENT_BUS.register(RestoreShoulderSurfingHandler.INSTANCE);
+            if (TaczHelper.isLoaded()) TaczHelper.registerShootListener();
 
-        com.ssrcamerafixes.compat.BetterMountSteeringHelper.registerCameraSource();
+            com.ssrcamerafixes.compat.BetterMountSteeringHelper.registerCameraSource();
+        }
 
         LOGGER.info("Shoulder Surfing Reloaded: Camera Fixes & Additions loaded.");
     }

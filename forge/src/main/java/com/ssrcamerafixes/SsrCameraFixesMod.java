@@ -1,5 +1,7 @@
 package com.ssrcamerafixes;
 
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import com.ssrcamerafixes.compat.CompatSwitches;
 import com.mojang.logging.LogUtils;
 import com.ssrcamerafixes.compat.EpicFightHelper;
@@ -42,28 +44,30 @@ public class SsrCameraFixesMod {
     public SsrCameraFixesMod(FMLJavaModLoadingContext context) {
         context.registerConfig(ModConfig.Type.CLIENT, SsrCameraFixesConfig.CLIENT_CONFIG, "ssrcamerafixes-client.toml");
 
-        context.getModEventBus().addListener(this::onRegisterKeyMappings);
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            context.getModEventBus().addListener(this::onRegisterKeyMappings);
 
-        MinecraftForge.EVENT_BUS.register(this);
-        MinecraftForge.EVENT_BUS.register(ShoulderCycleHandler.INSTANCE);
-        if (CompatSwitches.enabled("wom")) MinecraftForge.EVENT_BUS.register(WallClimbBodyLockHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(LockOnCameraSyncHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(SprintRotateHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(WalkStopFaceCameraHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(FreeLookMovementHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(AimingFaceCameraHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(AttackFaceCameraHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(UniversalAimHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(ChargedCrossbowDecoupleHandler.INSTANCE);
-        if (CompatSwitches.enabled("wom")) MinecraftForge.EVENT_BUS.register(WomAquaCameraFrameHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(RestoreShoulderSurfingHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(com.ssrcamerafixes.handler.FocusLockOnPerspectiveHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(PunchyCameraHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(CinematicCameraHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(SmallShipsBodyHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(EpicFightHelper.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(this);
+            MinecraftForge.EVENT_BUS.register(ShoulderCycleHandler.INSTANCE);
+            if (CompatSwitches.enabled("wom")) MinecraftForge.EVENT_BUS.register(WallClimbBodyLockHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(LockOnCameraSyncHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(SprintRotateHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(WalkStopFaceCameraHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(FreeLookMovementHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(AimingFaceCameraHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(AttackFaceCameraHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(UniversalAimHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(ChargedCrossbowDecoupleHandler.INSTANCE);
+            if (CompatSwitches.enabled("wom")) MinecraftForge.EVENT_BUS.register(WomAquaCameraFrameHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(RestoreShoulderSurfingHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(com.ssrcamerafixes.handler.FocusLockOnPerspectiveHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(PunchyCameraHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(CinematicCameraHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(SmallShipsBodyHandler.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(EpicFightHelper.INSTANCE);
 
-        com.ssrcamerafixes.compat.BetterMountSteeringHelper.registerCameraSource();
+            com.ssrcamerafixes.compat.BetterMountSteeringHelper.registerCameraSource();
+        }
 
         LOGGER.info("Shoulder Surfing Reloaded: Camera Fixes & Additions loaded.");
     }
