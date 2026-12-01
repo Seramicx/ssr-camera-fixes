@@ -136,7 +136,7 @@ public final class EpicFightHelper {
     }
 
     public static boolean needsCameraCoupling(LocalPlayer player) {
-        return isAttackKeyActive() && AimRules.attackTurnAllowed() || isHoldingSkill(player) && AimRules.useTurnAllowed();
+        return isAttackKeyActive() && AimRules.attackTurnAllowed() || isHoldingSkill(player) && AimRules.useTurnAllowed() && !isLockOnTargeting();
     }
 
     public static boolean isLockOnTargeting() {
