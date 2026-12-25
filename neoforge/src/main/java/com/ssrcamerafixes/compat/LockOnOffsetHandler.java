@@ -12,7 +12,7 @@ public final class LockOnOffsetHandler {
     public static void apply(ComputeTargetCameraOffsetEvent event) {
         Vec3 result = CameraFixCore.lockOnOffset(event.getDefaultOffset());
         if (result != null) {
-            event.setResult(result);
+            event.setResult(BetterLockOnHelper.addDynamicCamera(result));
         }
     }
 }

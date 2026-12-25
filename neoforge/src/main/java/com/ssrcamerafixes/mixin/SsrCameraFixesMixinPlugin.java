@@ -1,12 +1,16 @@
 package com.ssrcamerafixes.mixin;
 
+import com.ssrcamerafixes.compat.BetterLockOnHelper;
 import com.ssrcamerafixes.compat.CompatSwitches;
 import com.ssrcamerafixes.compat.SableGuard;
+import org.objectweb.asm.commons.ClassRemapper;
+import org.objectweb.asm.commons.SimpleRemapper;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public class SsrCameraFixesMixinPlugin implements IMixinConfigPlugin {
@@ -22,6 +26,7 @@ public class SsrCameraFixesMixinPlugin implements IMixinConfigPlugin {
     private boolean hasJeg = false;
     private boolean hasBetterMountSteering = false;
     private boolean hasSsrV5 = false;
+    private boolean hasOldBetterLockOn = false;
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -38,6 +43,7 @@ public class SsrCameraFixesMixinPlugin implements IMixinConfigPlugin {
         hasSuperbWarfare = loader.getResource("com/atsuishio/superbwarfare/event/ClientEventHandler.class") != null;
         hasJeg = loader.getResource("ttv/migami/jeg/network/NetworkHandler.class") != null;
         hasBetterMountSteering = loader.getResource("com/bettermountsteering/handler/MountSteeringHandler.class") != null;
+        hasOldBetterLockOn = BetterLockOnHelper.needsSsr5Port();
     }
 
     @Override
@@ -88,6 +94,9 @@ public class SsrCameraFixesMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains("MixinSsrSuppressFollowDuringMountRotate") || mixinClassName.contains("MixinSsrSuppressTurnSnapback")) {
             return hasBetterMountSteering;
         }
+        if (mixinClassName.contains("MixinBetterLockOn")) {
+            return hasOldBetterLockOn;
+        }
         return true;
     }
 
@@ -105,5 +114,14 @@ public class SsrCameraFixesMixinPlugin implements IMixinConfigPlugin {
     @Override
     public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
         if (mixinClassName.endsWith("MixinSableCameraPerspectiveOf")) SableGuard.perspectiveGuard = true;
+        if (mixinClassName.endsWith("MixinBetterLockOnSsrNames")) useSsr5Names(targetClass);
+    }
+
+    private static void useSsr5Names(ClassNode targetClass) {
+        ClassNode renamed = new ClassNode();
+        targetClass.accept(new ClassRemapper(renamed, new SimpleRemapper(Map.of(
+                "com/github/exopandora/shouldersurfing/client/ShoulderSurfingImpl", "com/github/exopandora/shouldersurfing/client/ShoulderSurfing",
+                "com/github/exopandora/shouldersurfing/api/model/Perspective", "com/github/exopandora/shouldersurfing/api/client/Perspective"))));
+        targetClass.methods = renamed.methods;
     }
 }

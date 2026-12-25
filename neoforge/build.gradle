@@ -42,12 +42,20 @@ neoForge {
 repositories {
     maven { url "https://cursemaven.com" }
     maven { url "https://maven.parchmentmc.org" }
+    maven { url "https://maven.bawnorton.com/releases" }
 }
 
 dependencies {
     compileOnly "curse.maven:shoulder-surfing-reloaded-243190:8347905"
     compileOnly "curse.maven:epic-fight-mod-405076:8080214"
 
+    compileOnly "com.github.bawnorton.mixinsquared:mixinsquared-common:0.3.9"
+    jarJar(implementation("com.github.bawnorton.mixinsquared:mixinsquared-neoforge")) {
+        version {
+            strictly '[0.3.9,)'
+            prefer '0.3.9'
+        }
+    }
 }
 
 
