@@ -13,6 +13,8 @@
     "MixinUniversalAimRelease",
     "MixinUniversalAimModPacket",
     "MixinSsrFovOverride",
+    "MixinKeepPickFilterV5",
+    "MixinPickContextFilterV5",
     "MixinDisableEpicFightSsrLockOnTick",
     "MixinEpicFightForwardRotation",
     "MixinEpicFightModelYRotSnap",

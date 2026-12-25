@@ -10,6 +10,8 @@
     "MixinUniversalAimRelease",
     "MixinUniversalAimModPacket",
     "MixinSsrFovOverride",
+    "MixinKeepPickFilterV5",
+    "MixinPickContextFilterV5",
     "MixinSprintRotateInput",
     "MixinSpellEngineCastToCrosshair",
     "MixinSpellEngineMountedTargetRay",
