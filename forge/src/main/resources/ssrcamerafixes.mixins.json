@@ -5,8 +5,9 @@
   "refmap": "ssrcamerafixes.refmap.json",
   "compatibilityLevel": "JAVA_17",
   "client": [
+    "MixinSwapShoulderKeyName",
+    "MixinSwapShoulderOverheadV5",
     "MixinArtificeGunFaceCamera",
-    "AccessorKeyMapping",
     "AccessorKeyMappingClicks",
     "MixinKeyCaptureClick",
     "MixinUniversalAimInput",

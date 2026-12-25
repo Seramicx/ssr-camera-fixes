@@ -3,7 +3,7 @@ package com.ssrcamerafixes.mixin;
 import com.github.exopandora.shouldersurfing.client.ShoulderSurfingCamera;
 import com.github.exopandora.shouldersurfing.config.Config;
 import com.ssrcamerafixes.SsrCameraFixesConfig;
-import com.ssrcamerafixes.handler.ShoulderCycleHandler;
+import com.ssrcamerafixes.compat.OverheadView;
 import com.ssrcamerafixes.compat.EpicFightHelper;
 import net.minecraft.client.Camera;
 import net.minecraft.world.entity.Entity;
@@ -45,8 +45,7 @@ public abstract class MixinForceSsrOffsetDuringLockOn {
         double offX = Config.CLIENT.getOffsetX();
         double offY = Config.CLIENT.getOffsetY();
         double offZ = Config.CLIENT.getOffsetZ();
-        offX = ShoulderCycleHandler.applySide(offX);
-        if (ShoulderCycleHandler.getMode() == ShoulderCycleHandler.Mode.OVERHEAD) {
+        if (OverheadView.INSTANCE.isActive()) {
             offX = 0.0;
             try {
                 offY = SsrCameraFixesConfig.CAMERA_OVERHEAD_OFFSET_Y.get();

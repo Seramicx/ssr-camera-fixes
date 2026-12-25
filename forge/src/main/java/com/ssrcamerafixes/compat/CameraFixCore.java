@@ -2,7 +2,6 @@ package com.ssrcamerafixes.compat;
 
 import com.ssrcamerafixes.SsrCameraFixesConfig;
 import com.ssrcamerafixes.SsrCameraFixesConfig.IdleBehavior;
-import com.ssrcamerafixes.handler.ShoulderCycleHandler;
 import com.ssrcamerafixes.handler.SprintRotateHandler;
 import com.ssrcamerafixes.handler.WalkStopFaceCameraHandler;
 import net.minecraft.client.CameraType;
@@ -47,8 +46,8 @@ public final class CameraFixCore {
     }
 
     public static Vec3 cycleOffset(Vec3 current) {
-        if (ShoulderCycleHandler.getMode() != ShoulderCycleHandler.Mode.OVERHEAD) {
-            return new Vec3(ShoulderCycleHandler.applySide(current.x), current.y, current.z);
+        if (!OverheadView.INSTANCE.isActive()) {
+            return current;
         }
         // SSR zeroes x/y when looking down (center_camera_when_looking_down), so don't early-out
         return new Vec3(0.0, overheadY(), current.z);
@@ -58,10 +57,10 @@ public final class CameraFixCore {
         if (!EpicFightHelper.isLockOnTargeting()) {
             return null;
         }
-        if (ShoulderCycleHandler.getMode() == ShoulderCycleHandler.Mode.OVERHEAD) {
+        if (OverheadView.INSTANCE.isActive()) {
             return new Vec3(0.0, overheadY(), defaultOffset.z);
         }
-        return new Vec3(ShoulderCycleHandler.applySide(defaultOffset.x), defaultOffset.y, defaultOffset.z);
+        return defaultOffset;
     }
 
     public static boolean vsPreserveDefault() {

@@ -62,13 +62,11 @@ Dash, roll and dodge keys from other mods launch you the way your body faces, wh
 
 Other offsets live in `config/shouldersurfing-client.toml`.
 
-## Keybinds
+## Overhead view
 
-- Shoulder Cycle - default `O`. Right shoulder -> left shoulder -> overhead -> right.
+This mod has no keybind of its own. Shoulder Surfing's Swap Shoulder key (default `U`, or `O` on 1.19.2) goes right shoulder -> left shoulder -> overhead -> right.
 
-The side is not saved. It starts each session on whichever shoulder SSR's own `offset_x` points at, so you can edit `shouldersurfing-client.toml` while the game is running without this mod overwriting it.
-
-TaCZ defaults its "Interact With Gun" key to `O` too, and that key opens the gun smith table. Rebind one of them in Controls if you run both.
+Shoulder Surfing saves which shoulder you're on. Overhead isn't saved, so each session starts on a shoulder.
 
 ## Building
 

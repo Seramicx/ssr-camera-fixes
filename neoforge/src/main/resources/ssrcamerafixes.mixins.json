@@ -4,9 +4,10 @@
   "package": "com.ssrcamerafixes.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "MixinSwapShoulderKeyName",
+    "MixinSwapShoulderOverheadV5",
     "MixinArtificeGunFaceCamera",
     "AccessorOptionsCameraType",
-    "AccessorKeyMapping",
     "AccessorKeyMappingClicks",
     "MixinKeyCaptureClick",
     "MixinUniversalAimInput",

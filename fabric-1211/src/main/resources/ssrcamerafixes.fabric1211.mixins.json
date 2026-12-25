@@ -4,6 +4,7 @@
   "package": "com.ssrcamerafixes.fabric1211.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "MixinSwapShoulderOverheadV5",
     "AccessorKeyMappingClicks",
     "MixinKeyCaptureClick",
     "MixinUniversalAimInput",
@@ -18,7 +19,6 @@
     "MixinJegCrosshairInShoulder",
     "MixinSsrSuppressFollowDuringMountRotateV5",
     "MixinSsrSuppressTurnSnapback",
-    "MixinSsrSuppressSwapOnCycleConflict",
     "MixinSsrCrossbowTickBracketV5",
     "MixinCrossbowFaceCamera",
     "MixinMusketFaceCamera",

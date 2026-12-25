@@ -3,7 +3,7 @@ package com.ssrcamerafixes.fabric1211.compat;
 import com.ssrcamerafixes.SsrCameraFixesConfig;
 import com.ssrcamerafixes.SsrCameraFixesConfig.IdleBehavior;
 import com.ssrcamerafixes.compat.WizardsHelper;
-import com.ssrcamerafixes.fabric1211.handler.ShoulderCycleHandler;
+import com.ssrcamerafixes.compat.OverheadView;
 import com.ssrcamerafixes.fabric1211.handler.SprintRotateHandler;
 import com.ssrcamerafixes.fabric1211.handler.WalkStopFaceCameraHandler;
 import net.minecraft.client.CameraType;
@@ -40,8 +40,8 @@ public final class CameraFixCore {
     }
 
     public static Vec3 cycleOffset(Vec3 current) {
-        if (ShoulderCycleHandler.getMode() != ShoulderCycleHandler.Mode.OVERHEAD) {
-            return new Vec3(ShoulderCycleHandler.applySide(current.x), current.y, current.z);
+        if (!OverheadView.INSTANCE.isActive()) {
+            return current;
         }
         double overheadY;
         try {

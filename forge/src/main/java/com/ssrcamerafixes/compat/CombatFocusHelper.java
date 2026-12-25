@@ -3,7 +3,6 @@ package com.ssrcamerafixes.compat;
 import com.github.exopandora.shouldersurfing.api.client.event.SetupCameraRotationEvent;
 import com.github.exopandora.shouldersurfing.api.math.Vec2f;
 import com.mojang.logging.LogUtils;
-import com.ssrcamerafixes.handler.ShoulderCycleHandler;
 import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -50,7 +49,7 @@ public final class CombatFocusHelper {
 
     // Combat Focus zeroes the lock-on pitch when only the camera is above the target's eyes, which the overhead preset always is
     public static void onSetupCameraRotation(SetupCameraRotationEvent event) {
-        if (ShoulderCycleHandler.getMode() != ShoulderCycleHandler.Mode.OVERHEAD) return;
+        if (!OverheadView.INSTANCE.isActive()) return;
         resolve();
         if (isLockedOn == null) return;
         try {

@@ -8,7 +8,6 @@ import com.github.exopandora.shouldersurfing.api.plugin.IShoulderSurfingPlugin;
 import com.github.exopandora.shouldersurfing.api.plugin.IShoulderSurfingRegistrar;
 import com.ssrcamerafixes.SsrCameraFixesConfig;
 import com.ssrcamerafixes.SsrCameraFixesConfig.IdleBehavior;
-import com.ssrcamerafixes.handler.ShoulderCycleHandler;
 import com.ssrcamerafixes.handler.SprintRotateHandler;
 import com.ssrcamerafixes.handler.WalkStopFaceCameraHandler;
 import net.minecraft.client.CameraType;
@@ -47,8 +46,8 @@ public class SsrCameraFixesPlugin implements IShoulderSurfingPlugin {
         }
 
         private static Vec3 applyOverhead(Vec3 targetOffset) {
-            if (ShoulderCycleHandler.getMode() != ShoulderCycleHandler.Mode.OVERHEAD) {
-                return new Vec3(ShoulderCycleHandler.applySide(targetOffset.x), targetOffset.y, targetOffset.z);
+            if (!OverheadView.INSTANCE.isActive()) {
+                return targetOffset;
             }
             double overheadY;
             try {
