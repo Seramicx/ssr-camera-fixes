@@ -26,6 +26,7 @@
     "MixinSsrDodgeDirection",
     "MixinSsrAttackDirection",
     "MixinSyncLockOnCameraV5",
+    "MixinEpicFightLockOnFacingV5",
     "MixinTaczGunHoldDecouple",
     "MixinRadialAggroCameraYaw",
     "MixinFocusKeepCrosshairForSsr",
