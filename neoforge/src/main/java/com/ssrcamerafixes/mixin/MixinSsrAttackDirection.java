@@ -85,7 +85,7 @@ public abstract class MixinSsrAttackDirection {
 
         EpicFightHelper.signalAttack();
 
-        ShoulderSurfingHelper.lookAtCrosshairTarget();
+        if (!EpicFightHelper.isLockOnTargeting()) ShoulderSurfingHelper.lookAtCrosshairTarget();
 
     }
 
