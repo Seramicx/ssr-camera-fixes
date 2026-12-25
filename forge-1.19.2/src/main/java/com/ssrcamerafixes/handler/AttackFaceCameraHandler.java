@@ -2,6 +2,7 @@ package com.ssrcamerafixes.handler;
 
 import com.ssrcamerafixes.SsrCameraFixesConfig;
 import com.ssrcamerafixes.compat.BetterCombatHelper;
+import com.ssrcamerafixes.compat.EpicFightHelper;
 import com.ssrcamerafixes.compat.ShoulderSurfingHelper;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
@@ -49,6 +50,7 @@ public final class AttackFaceCameraHandler {
         if (Minecraft.getInstance().options.getCameraType() != CameraType.THIRD_PERSON_BACK) return false;
         if (!AimRules.get(SsrCameraFixesConfig.ATTACK_BODY_SNAP, true)) return false;
         if (isControllingMobMount(player)) return false;
+        if (EpicFightHelper.isLockOnTargeting()) return false;
         if (!player.swinging && !BetterCombatHelper.isAttackInProgress()) return false;
         return !AimRules.isFreeLooking() && AimRules.attackTurnAllowed();
     }
