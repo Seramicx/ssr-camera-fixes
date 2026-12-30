@@ -1,5 +1,6 @@
 package com.ssrcamerafixes.compat;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.BowItem;
@@ -22,6 +23,9 @@ public final class EpicFightHelper {
 
     private static final long ATTACK_LATCH_MS = 1000L;
     private static long attackSignalMsO = 0L;
+
+    private static boolean menuClick;
+    private static boolean inScreenO;
 
     private static final boolean isLoaded = ModList.get().isLoaded("epicfight") && CompatSwitches.enabled("epicfight");
 
@@ -136,8 +140,13 @@ public final class EpicFightHelper {
         resolve();
         if (isActionActive == null || attackAction == null || attackDestroyAction == null) return false;
         try {
-            return (boolean) isActionActive.invoke(null, attackAction)
+            boolean active = (boolean) isActionActive.invoke(null, attackAction)
                     || (boolean) isActionActive.invoke(null, attackDestroyAction);
+            // EF reads the mouse button directly, so a click in a menu would count as an attack until it's released
+            boolean inScreen = Minecraft.getInstance().screen != null;
+            menuClick = active && (menuClick || inScreen || inScreenO);
+            inScreenO = inScreen;
+            return active && !menuClick;
         } catch (Throwable t) {
             return false;
         }

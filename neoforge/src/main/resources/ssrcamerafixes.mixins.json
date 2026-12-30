@@ -28,6 +28,7 @@
     "MixinSsrAttackDirection",
     "MixinSyncLockOnCameraV5",
     "MixinEpicFightLockOnFacingV5",
+    "MixinEpicFightAttackCoupling",
     "MixinBetterLockOnSsrNames",
     "MixinBetterLockOnPitchV5",
     "MixinBetterLockOnLookV5",

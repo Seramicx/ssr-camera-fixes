@@ -30,6 +30,7 @@
     "MixinSsrAttackDirection",
     "MixinSyncLockOnCameraV5",
     "MixinEpicFightLockOnFacingV5",
+    "MixinEpicFightAttackCoupling",
     "MixinTaczGunHoldDecouple",
     "MixinTaczShootFaceCamera",
     "MixinRadialAggroCameraYaw",
